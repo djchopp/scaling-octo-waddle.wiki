@@ -7,6 +7,7 @@ __Required Packages__
 * jackal-desktop
 * sicktoolbox
 * sicktoolbox_wrapper
+* rosbag
 
 
 ## Building the Package
