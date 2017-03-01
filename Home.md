@@ -1,5 +1,14 @@
 #Jackal Floor Mapper:
 
+__Required Packages__
+* xacro
+* gmapping
+* jackal-simulator 
+* jackal-desktop
+* sicktoolbox
+* sicktoolbox_wrapper
+
+
 ## Building the Package
 If you are building on the jackal, the ```JACKAL_URDF_EXTRAS``` is already set to ```/home/rsestudent/SICK.urdf``` . However if you are building locally (not on jackal), you will need to set this before building the package. To set this to your home directory use ```export JACKAL_URDF_EXTRAS=~/SICK.urdf``` , this will mimic the setting on the jackal. After this is set, use ```catkin_make``` in the workspace directory.
 
