@@ -34,11 +34,11 @@ A URDF model has been created that models both the lidar mount, and the LMS291 l
 ### Launch Files:
 The launch file ```drive_jackal.launch``` serves to start all the required nodes for headless operation. In this case, the required nodes are: sicklms (to publish lidar data from the LMS291), auto_drive (to pseudo-randomly drive the robot around), and rosbag (to record data for post-processing).
 
-The launch file ```filter_replay_jackal.launch``` serves to start all the required nodes for rosbag replay and map generation operation. In this case, the required nodes are: gmapping (to create a map from tf and scan data), and auto_replay (to start/end play of the rosbag, and save the map file). The gmapping parameters were intially based off of lab_three_rviz.launch from the barnyard_birthday group.
+The launch file ```filter_replay_jackal.launch``` serves to start all the required nodes for rosbag replay and map generation operation. In this case, the required nodes are: gmapping (to create a map from tf and scan data), and auto_replay (to start/end play of the rosbag, and save the map file). The gmapping parameters were intially based off of lab_three_rviz.launch from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
 
 The launch file ```test_lms.launch``` will start just the sicktoolbox_wrapper with the proper parameters. This can be used when wishing to view laser data in rviz.
 
 ### Scripts:
-```auto_drive.py``` is a script used to pseudo-randomly navigate the robot around and avoid obstacles. The thought is that given the semi-random nature of the driving, a fairly complete map will be able to be generated from the lidar data. This code is heavily based off of rand_move.py from the barnyard_birthday group.
+```auto_drive.py``` is a script used to pseudo-randomly navigate the robot around and avoid obstacles. The thought is that given the semi-random nature of the driving, a fairly complete map will be able to be generated from the lidar data. This code is heavily based off of rand_move.py from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
 
-```auto_replay.py``` is a script used to start playback of the rosbag, and save the map file. This code is partially based off of rand_move.py from the barnyard_birthday group.
+```auto_replay.py``` is a script used to start playback of the rosbag, and save the map file. This code is partially based off of rand_move.py from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
