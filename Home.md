@@ -1,13 +1,13 @@
 #Jackal Floor Mapper:
 
 __Required Packages__
-* xacro
-* gmapping
-* jackal-simulator 
-* jackal-desktop
-* sicktoolbox
-* sicktoolbox_wrapper
-* rosbag
+* [xacro](http://wiki.ros.org/xacro)
+* [gmapping](http://wiki.ros.org/gmapping)
+* [jackal-simulator](http://wiki.ros.org/jackal_simulator)
+* [jackal-desktop](http://wiki.ros.org/Robots/Jackal)
+* [sicktoolbox](http://wiki.ros.org/sicktoolbox)
+* [sicktoolbox_wrapper](http://wiki.ros.org/sicktoolbox_wrapper)
+* [rosbag](http://wiki.ros.org/rosbag)
 
 
 ## Building the Package
