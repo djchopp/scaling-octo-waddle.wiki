@@ -2,7 +2,8 @@
 
 ## Functional Overview:
 
-### Viewing URDF in Rviz with Laser Data
+### Viewing URDF in Rviz with Laser Data:
+To view the jackal with laser model in rviz, you need to set the ros master to the jackal. The jackal needs to be connected to the network. You also need to have the drive_jackal package sourced locally (and also connected to the network). After this, you can run ```roslaunch jackal_viz view_robot.launch``` and then add the scan topic manually
 
 
 
