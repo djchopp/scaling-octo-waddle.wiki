@@ -21,8 +21,10 @@ Gmapping did not appear to be installed on the jackal, so you will need to copy 
 ### URDF:
 A URDF model has been created that models both the lidar mount, and the LMS291 lidar. Both the lidar mount and LMS291 are modeled as stl's that are oriented to the correct position and given mass/inertial properties via a ```.urdf.xarco file```. The required ```.urdf``` file will be generated as part of the package build process (takes place in  drive_jackal ```CMakeLists.txt```). This file will be placed at the location defined by the ```JACKAL_URDF_EXTRAS``` environment variable. On the jackels for EE5900 this is set in ```/etc/ros/setup.bash``` and is set to ```/home/rsestudent/SICK.urdf```; this environment variable __MUST__ be defined prior to building the package for the code to work properly.
 
-### Launch File:
-The launch file ```drive_jackal.launch``` serves to start all the required nodes for headless operation. In this case, the required nodes are: gmapping (for real time mapping), sicklms (to publish lidar data from the LMS291), auto_drive (to pseudo-randomly drive the robot around), and rosbag (to record data for post-processing).
+### Launch Files:
+The launch file ```drive_jackal.launch``` serves to start all the required nodes for headless operation. In this case, the required nodes are: sicklms (to publish lidar data from the LMS291), auto_drive (to pseudo-randomly drive the robot around), and rosbag (to record data for post-processing).
 
-### auto_drive.py:
-This script is used to pseudo-randomly navigate the robot around and avoid obstacles. The thought is that given the semi-random nature of the driving, a fairly complete map will be able to be generated from the lidar data.
+The launch file ```filter_replay_jackal.launch``` serves to start all the required nodes for rosbag replay and map generation operation. In this case, the required nodes are: gmapping (to create a map from tf and scan data), and auto_replay (to start/end play of the rosbag, and save the map file). The gmapping parameters were intially based off of lab_three_rviz.launch from the barnyard_birthday group.
+
+### Scripts:
+```auto_drive.py``` is a script used to pseudo-randomly navigate the robot around and avoid obstacles. The thought is that given the semi-random nature of the driving, a fairly complete map will be able to be generated from the lidar data. This code is heavily based off of rand_move.py from the barnyard_birthday group.
