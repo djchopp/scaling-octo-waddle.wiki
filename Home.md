@@ -39,6 +39,6 @@ The launch file ```filter_replay_jackal.launch``` serves to start all the requir
 The launch file ```test_lms.launch``` will start just the sicktoolbox_wrapper with the proper parameters. This can be used when wishing to view laser data in rviz.
 
 ### Scripts:
-```auto_drive.py``` is a script used to pseudo-randomly navigate the robot around and avoid obstacles. The thought is that given the semi-random nature of the driving, a fairly complete map will be able to be generated from the lidar data. This code is heavily based off of rand_move.py from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
+```auto_drive.py``` is a script used to pseudo-randomly navigate the robot around and avoid obstacles. The thought is that given the semi-random nature of the driving, a fairly complete map will be able to be generated from the lidar data. This code is heavily based off of [rand_move.py](https://github.com/jtradwil/barnyard_birthday/blob/master/lab_three_ws/src/jackal_map/scripts/rand_move.py) from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
 
-```auto_replay.py``` is a script used to start playback of the rosbag, and save the map file. This code is partially based off of rand_move.py from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
+```auto_replay.py``` is a script used to start playback of the rosbag, and save the map file. This code is partially based off of [rand_move.py](https://github.com/jtradwil/barnyard_birthday/blob/master/lab_three_ws/src/jackal_map/scripts/rand_move.py) from the [barnyard_birthday](https://github.com/jtradwil/barnyard_birthday) group.
