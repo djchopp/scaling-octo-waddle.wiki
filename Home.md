@@ -2,6 +2,8 @@
 
 ## Functional Overview:
 
+### Viewing URDF in Rviz with Laser Data
+
 
 
 ## In Depth Descriptions:
