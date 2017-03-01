@@ -7,7 +7,7 @@ If you are building on the jackal, the ```JACKAL_URDF_EXTRAS``` is already set t
 ## Functional Overview:
 
 ### Viewing URDF in Rviz with Laser Data:
-To view the jackal with laser model in rviz, you need to set the ros master to the jackal ( ```source remote-jackal3.sh``` ). The jackal needs to be connected to the network. SSH into the jackal at run ```roslaunch drive_jackal test_lms.launch``` to start the laser data. You also need to have the drive_jackal package sourced locally (and also connected to the network). After this, you can run ```roslaunch jackal_viz view_robot.launch``` and then add the scan topic manually.
+To view the jackal with laser model in rviz, you need to set the ros master to the jackal ( ```source remote-jackal3.sh``` ). The jackal needs to be connected to the network. SSH into the jackal and run ```roslaunch drive_jackal test_lms.launch``` to start the laser data. You also need to have the drive_jackal package sourced locally (and also connected to the network). After this, you can run ```roslaunch jackal_viz view_robot.launch``` and then add the scan topic manually.
 
 ### Running the Autonomous mapper
 To run the autonomous mapping program on the jackal, make sure that the jackal is connected to the network. Then ssh into the rsestudent account. Use ```screen``` to keep the terminal alive if wifi drops out. Then source the drive_jackal package. This is located in ```/home/rsestudent/EE5900_P5G2/lab5_ws/``` and can be sourced using ```source devel/setup.bash``` . Now simply run ```roslaunch drive_jackel drive_jackel.launch``` and the program should start momentarily. The program is set to run for 7 minutes. After this time it will kill the node, and end the rosbag.
