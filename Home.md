@@ -19,6 +19,26 @@ If you are building on the jackal, the ```JACKAL_URDF_EXTRAS``` is already set t
 ### Viewing URDF in Rviz with Laser Data:
 To view the jackal with laser model in rviz, you need to set the ros master to the jackal ( ```source remote-jackal3.sh``` ). The jackal needs to be connected to the network. SSH into the jackal and run ```roslaunch drive_jackal test_lms.launch``` to start the laser data. You also need to have the drive_jackal package sourced locally (and also connected to the network). After this, you can run ```roslaunch jackal_viz view_robot.launch``` and then add the scan topic manually.
 
+##### TLDR from scratch:
+* Turn on Jackal
+* Make sure both the Jackal and your computer are on the network
+* SSH into the jackal ```ssh rsestudent@jackal#``` (replace '#' with the number of the jackal being used)
+* Clone the repo ```git clone https://github.com/djchopp/scaling-octo-waddle.git``` (if not already done)
+* CD into the workspace ```cd scaling-octo-waddle/lab5_ws/```
+* Delete any previous URDF file ```rm /home/rsestudent/SICK.urdf```
+* Make the package ```catkin_make``` (if not already done)
+* Reboot jackal, re-ssh in, cd to the workspace directory
+* Source the workspace ```source devel/setup.bash```
+* Start the launch file ```roslaunch drive_jackel test_lms.launch```
+* _In new terminal_ on your computer (not jackal), source the remote ROS Master script ```source remote-jackal#.sh``` . Replace '#' with the number of jackal. It is assumed you already have the remote-jackal#.sh script that is configured for the jackal you want to set as master.
+* Clone the repo ```git clone https://github.com/djchopp/scaling-octo-waddle.git``` (if not already done)
+* CD into the workspace ```cd scaling-octo-waddle/lab5_ws/```
+* Delete any previous URDF file ```rm /home/rsestudent/SICK.urdf```
+* Make the package ```catkin_make``` (if not already done)
+* Reboot jackal, re-ssh in, cd to the workspace directory
+* Source the workspace ```source devel/setup.bash```
+* Start the launch file ```roslaunch drive_jackel test_lms.launch```
+
 ### Running the Autonomous mapper
 To run the autonomous mapping program on the jackal, make sure that the jackal is connected to the network. Then ssh into the rsestudent account. Use ```screen``` to keep the terminal alive if wifi drops out. Then source the workspace. This is located in ```/home/rsestudent/EE5900_P5G2/lab5_ws/``` and can be sourced using ```source devel/setup.bash``` . Now simply run ```roslaunch drive_jackel drive_jackel.launch``` and the program should start momentarily. The program is set to run for 7 minutes. After this time it will kill the node, and end the rosbag.
 
