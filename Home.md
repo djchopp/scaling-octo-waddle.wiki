@@ -61,14 +61,15 @@ Gmapping did not appear to be installed on the jackal, so you will need to copy 
 * Turn on Jackal
 * Make sure both the Jackal and your computer are on the network
 * In a terminal on your computer (not jackal)
+* Export a place to put the urdf ```export JACKAL_URDF_EXTRAS=~/SICK.urdf``` (Needed for cmake build process, not actual map building)
 * Clone the repo ```git clone https://github.com/djchopp/scaling-octo-waddle.git``` (if not already done)
 * CD into the workspace ```cd scaling-octo-waddle/lab5_ws/```
 * Make the package ```catkin_make``` (if not already done)
 * Source the workspace ```source devel/setup.bash```
 * Connect to jackal using an ftp client (like ubuntu connect to server); Use address ```sftp://jackal#``` where # is the number of the robot being worked on.
-* Copy ```scaling-octo-waddle/lab5_ws/src/bags/nav.bag```
-* Start the launch file ```roslaunch jackal_viz view_robot.launch```
-* Manually add "scan" topic to rviz
+* Copy ```scaling-octo-waddle/lab5_ws/src/bags/nav.bag``` from the jackal into the same directory/filename on you computer (not jackal).
+* Start the launch file ```roslaunch drive_jackal filter_replay_jackal.launch```
+* The map will be saved to ```scaling-octo-waddle/lab5_ws/src/drive_jackal/maps/newMap.pgm``` and ```scaling-octo-waddle/lab5_ws/src/drive_jackal/maps/newMap.yaml```
 
 
 ## In Depth Descriptions:
