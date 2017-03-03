@@ -41,9 +41,9 @@ To view the jackal with laser model in rviz, you need to set the ros master to t
 * Manually add "scan" topic to rviz
 
 ### Running the Autonomous mapper
-To run the autonomous mapping program on the jackal, make sure that the jackal is connected to the network. Then ssh into the rsestudent account. Use ```screen``` to keep the terminal alive if wifi drops out. Then source the workspace. This is located in ```/home/rsestudent/EE5900_P5G2/lab5_ws/``` and can be sourced using ```source devel/setup.bash``` . Now simply run ```roslaunch drive_jackel drive_jackel.launch``` and the program should start momentarily. The program is set to run for 7 minutes. After this time it will kill the node, and end the rosbag.
+To run the autonomous mapping program on the jackal, make sure that the jackal is connected to the network. Then ssh into the rsestudent account. Use ```screen``` to keep the terminal alive if wifi drops out. Then source the workspace. This is located in ```/home/rsestudent/EE5900_P5G2/scaling-octo-waddle/lab5_ws/``` and can be sourced using ```source devel/setup.bash``` . Now simply run ```roslaunch drive_jackel drive_jackel.launch``` and the program should start momentarily. The program is set to run for 7 minutes. After this time it will kill the node, and end the rosbag.
 
-##### TLDR from scratch:
+##### TLDR from scratch to run Autonomous Mapper:
 * Turn on Jackal
 * Make sure both the Jackal and your computer are on the network
 * SSH into the jackal ```ssh rsestudent@jackal#``` (replace '#' with the number of the jackal being used)
@@ -56,6 +56,19 @@ To run the autonomous mapping program on the jackal, make sure that the jackal i
 
 ### Generating the map
 Gmapping did not appear to be installed on the jackal, so you will need to copy the ```nav.bag``` generated in the [drive_jackal/bags](https://github.com/djchopp/scaling-octo-waddle/tree/master/lab_5_ws/src/drive_jackal/bags) directory into the same filename and same location on your local computer. After this, source the drive_jackal package. It is suggested to use gmapping with modified parameters, a launch file has been generated for this exact operation. It can be run using ```roslaunch drive_jackal filter_replay_jackal.launch``` . During this time, it will playback the rosbag in real time and generate a map. The map will be saved to ```drive_jackal/maps/newMap.pgm``` and ```drive_jackal/maps/newMap.yaml``` . You can also view the map generation in real time using ```rosrun rviz rviz``` and manually adding the "map" topic.
+
+##### TLDR from scratch to generate map:
+* Turn on Jackal
+* Make sure both the Jackal and your computer are on the network
+* In a terminal on your computer (not jackal)
+* Clone the repo ```git clone https://github.com/djchopp/scaling-octo-waddle.git``` (if not already done)
+* CD into the workspace ```cd scaling-octo-waddle/lab5_ws/```
+* Make the package ```catkin_make``` (if not already done)
+* Source the workspace ```source devel/setup.bash```
+* Connect to jackal using an ftp client (like ubuntu connect to server); Use address ```sftp://jackal#``` where # is the number of the robot being worked on.
+* Copy ```scaling-octo-waddle/lab5_ws/src/bags/nav.bag```
+* Start the launch file ```roslaunch jackal_viz view_robot.launch```
+* Manually add "scan" topic to rviz
 
 
 ## In Depth Descriptions:
